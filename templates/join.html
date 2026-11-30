@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -6,6 +5,9 @@
 <h1>Join {{ game.location }}</h1>
 
 <form class="panel" method="POST">
+
+    <input type="hidden" name="csrf_token"
+           value="{{ csrf_token() }}">
 
     <label>
         Display Name
@@ -16,9 +18,28 @@
                required>
     </label>
 
-    <p>Your display name will be visible to other players.</p>
+    <label>
+        Playing Position
 
-    <button>Confirm Spot</button>
+        <select name="position" required>
+
+            {% for position in positions %}
+
+            <option value="{{ position }}"
+                {% if user.position == position %}selected{% endif %}>
+                {{ position }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+    </label>
+
+    <p>Skill Level: {{ user.skill_level }}</p>
+
+    <p>Your display name and position will be visible to other players.</p>
+
+    <button type="submit">Confirm Spot</button>
 
 </form>
 

@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -8,7 +7,7 @@
         YOUR LOCAL SOCCER COMMUNITY
     </span>
 
-    <h1>Find your team.<br>Play Your Game.</h1>
+    <h1>Find your team.<br>Play your game.</h1>
 
     <p>
         Meet local players, organize pickup games
@@ -48,7 +47,12 @@
             <h2>{{ game.location }}</h2>
 
             <p>{{ game.date }} | {{ game.time }}</p>
+
             <p>Skill Level: {{ game.level }}</p>
+
+            <p>Format: {{ game.game_format }}v{{ game.game_format }}</p>
+
+            <p>Substitute Slots: {{ game.substitutes }}</p>
 
             <progress value="{{ game.players|length }}"
                       max="{{ game.max_players }}">

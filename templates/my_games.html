@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -18,6 +17,10 @@
         <p>Date: {{ game.date }}</p>
         <p>Time: {{ game.time }}</p>
         <p>Skill Level: {{ game.level }}</p>
+
+        <p>Format: {{ game.game_format }}v{{ game.game_format }}</p>
+
+        <p>Substitute Slots: {{ game.substitutes }}</p>
 
         <progress value="{{ game.players|length }}"
                   max="{{ game.max_players }}">

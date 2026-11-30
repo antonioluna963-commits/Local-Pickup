@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{% block title %}Pickup FC{% endblock %}</title>
+    <title>{% block title %}Local Pickup{% endblock %}</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -18,27 +17,33 @@
 <body>
 
     <nav>
-    <a href="/">Home</a>
-    <a href="/games">Find Games</a>
-    <a href="/create">Create Game</a>
-    <a href="/my-games">My Games</a>
+        <a href="/">Home</a>
+        <a href="/games">Find Games</a>
+        <a href="/create">Create Game</a>
+        <a href="/my-games">My Games</a>
 
-    {% if session.get('user_id') %}
+        {% if session.get('user_id') %}
 
-        <span>Hello, {{ session.get('username') }}</span>
+            <a href="{{ url_for('profile') }}">My Profile</a>
 
-        <form action="/logout" method="POST"
-              style="display: inline;">
-            <button type="submit">Logout</button>
-        </form>
+            <span>Hello, {{ session.get('username') }}</span>
 
-    {% else %}
+            <form action="/logout" method="POST"
+                  style="display: inline;">
 
-        <a href="/login">Login</a>
-        <a href="/register">Register</a>
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
 
-    {% endif %}
-</nav>
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+
+        {% endif %}
+    </nav>
 
     <main>
         {% for message in get_flashed_messages() %}
@@ -50,7 +55,7 @@
     </main>
 
     <footer>
-        Pickup FC | Your local soccer community
+        Local Pickup | Your local soccer community
     </footer>
 
 </body>

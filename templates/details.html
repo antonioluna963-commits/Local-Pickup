@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -8,16 +7,18 @@
     <span class="tag">{{ status(game) }}</span>
 
     <h1>{{ game.location }}</h1>
+
     <p>Game Format: {{ game.game_format }}v{{ game.game_format }}</p>
-<p>Starting Players: {{ game.game_format * 2 }}</p>
-<p>Substitute Slots: {{ game.substitutes }}</p>
-<p>Total Capacity: {{ game.max_players }}</p>
+    <p>Starting Players: {{ game.game_format * 2 }}</p>
+    <p>Substitute Slots: {{ game.substitutes }}</p>
+    <p>Total Capacity: {{ game.max_players }}</p>
+
     <a class="button"
-   href="https://www.google.com/maps/dir/?api=1&destination={{ game.location|urlencode }}"
-   target="_blank"
-   rel="noopener noreferrer">
-    Get Directions
-</a>
+       href="https://www.google.com/maps/dir/?api=1&destination={{ game.location|urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer">
+        Get Directions
+    </a>
 
     <p>
         {{ game.date }} |
@@ -35,11 +36,24 @@
               max="{{ game.max_players }}">
     </progress>
 
-    {% for player in game.players %}
+    {% for player in game.players|sort(attribute='id') %}
 
         <div class="player">
 
-            {{ player.name }}
+            <div>
+                <strong>{{ player.name }}</strong>
+
+                <p>
+                    {{ player.position }} |
+                    {{ player.skill_level }}
+                </p>
+
+                {% if loop.index <= game.game_format * 2 %}
+                    <span class="tag">Starter</span>
+                {% else %}
+                    <span class="tag">Substitute</span>
+                {% endif %}
+            </div>
 
             {% if session.get('user_id') and player.user_id == session.get('user_id') %}
 
@@ -47,7 +61,10 @@
                       action="{{ url_for('leave', player_id=player.id) }}"
                       data-confirm="Leave this game?">
 
-                    <button>Leave</button>
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit">Leave</button>
 
                 </form>
 
@@ -67,6 +84,19 @@
            href="{{ url_for('join', game_id=game.id) }}">
             Join Game
         </a>
+
+    {% endif %}
+
+    {% if game.players|length >= 2 %}
+
+        <a class="button"
+           href="{{ url_for('teams', game_id=game.id) }}">
+            Generate Teams
+        </a>
+
+    {% else %}
+
+        <p>At least two players are needed to generate teams.</p>
 
     {% endif %}
 

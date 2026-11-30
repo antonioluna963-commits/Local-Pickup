@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+
+{% block title %}Generated Teams | Local Pickup{% endblock %}
+
+{% block content %}
+
+<h1>Generated Teams</h1>
+
+<h2>{{ game.location }}</h2>
+
+<p>
+    {{ game.game_format }}v{{ game.game_format }} |
+    {{ game.date }} |
+    {{ game.time }}
+</p>
+
+<p>
+    Teams are generated based on player positions
+    and skill levels.
+</p>
+
+<div class="team-actions">
+
+    <a class="button"
+       href="{{ url_for('teams', game_id=game.id) }}">
+        Regenerate Teams
+    </a>
+
+    <a class="button"
+       href="{{ url_for('details', game_id=game.id) }}">
+        Back to Game
+    </a>
+
+</div>
+
+<h2>Starting Lineup</h2>
+
+{% set short_positions = {
+    'Goalkeeper': 'GK',
+    'Defender': 'DF',
+    'Midfielder': 'MF',
+    'Forward': 'FW',
+    'Any': 'ANY'
+} %}
+
+<div class="soccer-field">
+
+    <div class="penalty-box top-box"></div>
+    <div class="penalty-box bottom-box"></div>
+
+    <!-- Blue team -->
+
+    <div class="field-half">
+
+        {% for position in ['Goalkeeper', 'Defender',
+                            'Midfielder', 'Forward', 'Any'] %}
+
+            <div class="field-row">
+
+                {% for player in blue_team %}
+
+                    {% if player.position == position %}
+
+                        <div class="field-player">
+
+                            <div class="player-circle blue-circle">
+                                {{ short_positions[position] }}
+                            </div>
+
+                            {{ player.name }}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Middle of the field -->
+
+    <div class="center-line">
+        <div class="center-circle"></div>
+    </div>
+
+    <!-- Red team -->
+
+    <div class="field-half">
+
+        {% for position in ['Any', 'Forward', 'Midfielder',
+                            'Defender', 'Goalkeeper'] %}
+
+            <div class="field-row">
+
+                {% for player in red_team %}
+
+                    {% if player.position == position %}
+
+                        <div class="field-player">
+
+                            <div class="player-circle red-circle">
+                                {{ short_positions[position] }}
+                            </div>
+
+                            {{ player.name }}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- Team information -->
+
+<div class="team-grid">
+
+    <div class="team-card blue-team">
+
+        <h2>Blue Team</h2>
+
+        <p>Starting Players: {{ blue_team|length }}</p>
+
+        <p class="team-score">
+            Skill Points: {{ blue_score }}
+        </p>
+
+        <ul>
+
+            {% for player in blue_team %}
+
+                <li>
+                    {{ player.name }} -
+                    {{ player.position }} -
+                    {{ player.skill_level }}
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+        <div class="substitute-list">
+
+            <h3>Substitutes</h3>
+
+            {% for player in blue_subs %}
+
+                <p>
+                    {{ player.name }} -
+                    {{ player.position }}
+                </p>
+
+            {% else %}
+
+                <p>No substitutes.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <div class="team-card red-team">
+
+        <h2>Red Team</h2>
+
+        <p>Starting Players: {{ red_team|length }}</p>
+
+        <p class="team-score">
+            Skill Points: {{ red_score }}
+        </p>
+
+        <ul>
+
+            {% for player in red_team %}
+
+                <li>
+                    {{ player.name }} -
+                    {{ player.position }} -
+                    {{ player.skill_level }}
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+        <div class="substitute-list">
+
+            <h3>Substitutes</h3>
+
+            {% for player in red_subs %}
+
+                <p>
+                    {{ player.name }} -
+                    {{ player.position }}
+                </p>
+
+            {% else %}
+
+                <p>No substitutes.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<p>
+    Skill points: Beginner = 1, Intermediate = 2,
+    Advanced = 3.
+</p>
+
+<p>
+    Teams may change when regenerated.
+</p>
+
+{% endblock %}

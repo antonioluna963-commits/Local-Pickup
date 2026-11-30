@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Local Pickup{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <div class="profile-header">
+
+        <div class="profile-avatar">
+            {{ user.username[0]|upper }}
+        </div>
+
+        <h2>{{ user.username }}</h2>
+
+        <p>Local Pickup Player</p>
+
+    </div>
+
+    <h2>My Profile</h2>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>
+            Preferred Position
+
+            <select name="position">
+
+                {% for position in positions %}
+
+                    <option value="{{ position }}"
+                        {% if user.position == position %}selected{% endif %}>
+                        {{ position }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </label>
+
+        <label>
+            Skill Level
+
+            <select name="skill_level">
+
+                {% for skill in skill_levels %}
+
+                    <option value="{{ skill }}"
+                        {% if user.skill_level == skill %}selected{% endif %}>
+                        {{ skill }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </label>
+
+        <label>
+            Favorite Soccer Team
+
+            <input name="favorite_team"
+                   maxlength="80"
+                   value="{{ user.favorite_team or '' }}"
+                   placeholder="Enter your favorite team">
+
+        </label>
+
+        <button type="submit">Save Profile</button>
+
+    </form>
+
+    <p><a href="/">Back to Home</a></p>
+
+</div>
+
+{% endblock %}

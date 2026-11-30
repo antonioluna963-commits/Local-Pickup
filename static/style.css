@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -152,7 +151,14 @@ progress {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #ddd;
-    padding: 8px;
+    padding: 12px 8px;
+    gap: 10px;
+}
+
+.player p {
+    color: #52645b;
+    font-size: 14px;
+    margin: 4px 0;
 }
 
 footer {
@@ -202,8 +208,233 @@ article:hover {
     box-shadow: 0 8px 20px #00000012;
 }
 
+
+/* Player profile */
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    background: #17643b;
+    color: white;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.profile-header h2 {
+    margin: 5px 0;
+}
+
+.profile-header p {
+    color: #52645b;
+}
+
+
+/* Team generator */
+
+.team-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.team-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #dce5dd;
+}
+
+.blue-team {
+    border-top: 5px solid #2563eb;
+}
+
+.red-team {
+    border-top: 5px solid #dc2626;
+}
+
+.blue-team h2 {
+    color: #2563eb;
+}
+
+.red-team h2 {
+    color: #dc2626;
+}
+
+.team-card ul {
+    padding-left: 20px;
+}
+
+.team-card li {
+    padding: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.team-score {
+    font-weight: bold;
+    background: #f2f5f1;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+
+/* Soccer field */
+
+.soccer-field {
+    position: relative;
+    background: repeating-linear-gradient(
+        0deg,
+        #287b40 0px,
+        #287b40 65px,
+        #328b49 65px,
+        #328b49 130px
+    );
+
+    border: 4px solid white;
+    outline: 2px solid #267347;
+    border-radius: 8px;
+    max-width: 700px;
+    margin: 30px auto;
+    color: white;
+    overflow: hidden;
+}
+
+.field-half {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 25px 12px;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.field-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.field-player {
+    text-align: center;
+    width: 75px;
+    font-size: 12px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.player-circle {
+    width: 35px;
+    height: 35px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin: 0 auto 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blue-circle {
+    background: #2563eb;
+}
+
+.red-circle {
+    background: #dc2626;
+}
+
+.center-line {
+    border-top: 2px solid white;
+    position: relative;
+}
+
+.center-circle {
+    width: 100px;
+    height: 100px;
+    border: 2px solid white;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+}
+
+.penalty-box {
+    position: absolute;
+    width: 45%;
+    height: 65px;
+    border: 2px solid white;
+    left: 27.5%;
+    pointer-events: none;
+}
+
+.top-box {
+    top: -2px;
+}
+
+.bottom-box {
+    bottom: -2px;
+}
+
+
+/* Substitute players */
+
+.substitute-list {
+    background: #f2f5f1;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.substitute-list h3 {
+    margin-top: 0;
+}
+
+
+/* Mobile layout */
+
 @media (max-width: 600px) {
     .stats {
         grid-template-columns: 1fr;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field-player {
+        width: 58px;
+        font-size: 11px;
+    }
+
+    .field-row {
+        gap: 8px;
+    }
+
+    .field-half {
+        min-height: 280px;
+    }
+
+    .player-circle {
+        width: 30px;
+        height: 30px;
     }
 }
