@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>My Games</h1>
+<p>Keep track of the soccer games you have joined.</p>
+
+<section class="grid">
+
+    {% for game in games %}
+
+    <article>
+        <span class="tag">{{ status(game) }}</span>
+
+        <h2>{{ game.location }}</h2>
+
+        <p>Date: {{ game.date }}</p>
+        <p>Time: {{ game.time }}</p>
+        <p>Skill Level: {{ game.level }}</p>
+
+        <progress value="{{ game.players|length }}"
+                  max="{{ game.max_players }}">
+        </progress>
+
+        <p>{{ game.players|length }} / {{ game.max_players }} players</p>
+
+        <a class="button"
+           href="{{ url_for('details', game_id=game.id) }}">
+            View Game
+        </a>
+    </article>
+
+    {% else %}
+
+    <article>
+        <h2>No Joined Games</h2>
+        <p>You haven't joined any games yet.</p>
+        <a class="button" href="/games">Find a Game</a>
+    </article>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

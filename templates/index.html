@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="eyebrow">
+        YOUR LOCAL SOCCER COMMUNITY
+    </span>
+
+    <h1>Find your team.<br>Play Your Game.</h1>
+
+    <p>
+        Meet local players, organize pickup games
+        and get back on the field.
+    </p>
+
+    <a class="button" href="/games">Find a Game</a>
+    <a class="button secondary" href="/create">Host a Game</a>
+</section>
+
+<section class="stats">
+    <div>
+        <h2>{{ total }}</h2>
+        <p>Games Organized</p>
+    </div>
+
+    <div>
+        <h2>{{ total_players }}</h2>
+        <p>Player Registrations</p>
+    </div>
+
+    <div>
+        <h2>{{ upcoming_count }}</h2>
+        <p>Upcoming Games</p>
+    </div>
+</section>
+
+<h2>Upcoming Soccer Games</h2>
+
+<section class="grid">
+
+    {% for game in upcoming %}
+
+        <article>
+            <span class="tag">{{ status(game) }}</span>
+
+            <h2>{{ game.location }}</h2>
+
+            <p>{{ game.date }} | {{ game.time }}</p>
+            <p>Skill Level: {{ game.level }}</p>
+
+            <progress value="{{ game.players|length }}"
+                      max="{{ game.max_players }}">
+            </progress>
+
+            <p>
+                {{ game.players|length }} /
+                {{ game.max_players }} players
+            </p>
+
+            <a class="button"
+               href="{{ url_for('details', game_id=game.id) }}">
+                View Game
+            </a>
+        </article>
+
+    {% else %}
+
+        <p>No upcoming games. Host the first one!</p>
+
+    {% endfor %}
+
+</section>
+
+<p>
+    <a class="button" href="/games">View All Games</a>
+</p>
+
+<h2>How It Works</h2>
+
+<section class="grid">
+    <article>
+        <h3>01 - Discover</h3>
+        <p>Find local soccer games that match your skill level.</p>
+    </article>
+
+    <article>
+        <h3>02 - Join</h3>
+        <p>Reserve your spot and meet new players.</p>
+    </article>
+
+    <article>
+        <h3>03 - Play</h3>
+        <p>Get on the pitch and enjoy the game.</p>
+    </article>
+</section>
+
+{% endblock %}

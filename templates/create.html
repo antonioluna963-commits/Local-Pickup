@@ -1,0 +1,72 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Host a Soccer Game</h1>
+
+<form class="panel" method="POST">
+
+    <label>
+        Location
+        <input name="location"
+               placeholder="Park or soccer field"
+               maxlength="150" required>
+    </label>
+
+    <label>
+        Date
+        <input type="date" name="date" required>
+    </label>
+
+    <label>
+        Time
+        <input type="time" name="time" required>
+    </label>
+
+    <label>
+        Skill Level
+
+        <select name="level">
+            {% for item in levels %}
+                <option>{{ item }}</option>
+            {% endfor %}
+        </select>
+
+    </label>
+
+    
+<label>Game Format</label>
+<select name="game_format" required>
+    <option value="5">5v5</option>
+    <option value="7">7v7</option>
+    <option value="9">9v9</option>
+    <option value="11">11v11</option>
+</select>
+
+<label>Substitute Slots</label>
+<select name="substitutes" required>
+    <option value="0">No substitutes</option>
+    <option value="2">2 substitutes</option>
+    <option value="4">4 substitutes</option>
+    <option value="6">6 substitutes</option>
+    <option value="8">8 substitutes</option>
+</select>
+
+    </label>
+
+    <label>
+        Description
+
+        <textarea name="description"
+                  maxlength="1000"
+                  rows="4"
+                  placeholder="Information about the game">
+        </textarea>
+    </label>
+
+    <button>Create Game</button>
+
+</form>
+
+{% endblock %}

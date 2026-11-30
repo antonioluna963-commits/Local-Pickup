@@ -1,0 +1,77 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<article class="panel">
+
+    <span class="tag">{{ status(game) }}</span>
+
+    <h1>{{ game.location }}</h1>
+    <p>Game Format: {{ game.game_format }}v{{ game.game_format }}</p>
+<p>Starting Players: {{ game.game_format * 2 }}</p>
+<p>Substitute Slots: {{ game.substitutes }}</p>
+<p>Total Capacity: {{ game.max_players }}</p>
+    <a class="button"
+   href="https://www.google.com/maps/dir/?api=1&destination={{ game.location|urlencode }}"
+   target="_blank"
+   rel="noopener noreferrer">
+    Get Directions
+</a>
+
+    <p>
+        {{ game.date }} |
+        {{ game.time }} |
+        {{ game.level }}
+    </p>
+
+    <p>{{ game.description }}</p>
+
+    <h2>
+        Players ({{ game.players|length }}/{{ game.max_players }})
+    </h2>
+
+    <progress value="{{ game.players|length }}"
+              max="{{ game.max_players }}">
+    </progress>
+
+    {% for player in game.players %}
+
+        <div class="player">
+
+            {{ player.name }}
+
+            {% if session.get('user_id') and player.user_id == session.get('user_id') %}
+
+                <form method="POST"
+                      action="{{ url_for('leave', player_id=player.id) }}"
+                      data-confirm="Leave this game?">
+
+                    <button>Leave</button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% else %}
+
+        <p>No players yet.</p>
+
+    {% endfor %}
+
+    {% if status(game) == 'Upcoming' %}
+
+        <a class="button"
+           href="{{ url_for('join', game_id=game.id) }}">
+            Join Game
+        </a>
+
+    {% endif %}
+
+    <p><a href="/games">Back to Games</a></p>
+
+</article>
+
+{% endblock %}

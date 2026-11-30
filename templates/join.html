@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Join {{ game.location }}</h1>
+
+<form class="panel" method="POST">
+
+    <label>
+        Display Name
+
+        <input name="name"
+               maxlength="80"
+               placeholder="Enter your name"
+               required>
+    </label>
+
+    <p>Your display name will be visible to other players.</p>
+
+    <button>Confirm Spot</button>
+
+</form>
+
+{% endblock %}
